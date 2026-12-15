@@ -1,0 +1,33 @@
+name: Hassi Diagnose Release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['release/feed.b64', '.github/workflows/update.yml']
+permissions:
+  contents: write
+concurrency: hassi-release
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'stefanhasselm74314-byte/Hassi-Diagnose'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash check.sh
+      - name: Publish signed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(cat dist/tag)
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" dist/*.apk dist/update.txt --target "$GITHUB_SHA" --latest --title "Hassi Diagnose $tag" --notes "$(tail -n+6 dist/body)"
+          fi
+          base="https://github.com/$GITHUB_REPOSITORY/releases"
+          curl -fsSL --retry 4 "$base/latest/download/update.txt" -o /tmp/feed
+          cmp /tmp/feed dist/update.txt
+          apk=$(basename dist/*.apk)
+          curl -fsSL --retry 4 "$base/download/$tag/$apk" -o /tmp/app
+          cmp /tmp/app "dist/$apk"
