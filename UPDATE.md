@@ -1,5 +1,5 @@
 # Hassi Diagnose für Android
-Version 2.2 · Build 12 · Android ab API 26
+Version 2.3 · Build 13 · Android ab API 26
 
 [Downloads](https://github.com/stefanhasselm74314-byte/Hassi-Diagnose/releases/latest)
 
@@ -26,3 +26,11 @@ Nach Freigabe nochmals Mikrofon starten. Mono, 16 kHz, 2048 Werte pro Fenster. K
 
 ## Bibliotheken
 Unter Fehler die sichtbaren Paketdateien lesen. Die lokale Referenz enthält Namen und ABI. Der nächste vollständige Scan zählt neu hinzugekommene und entfernte Einträge. Binäre Änderungen unter demselben Namen bleiben unerkannt. Das Löschen der Referenz entfernt keine Protokolleinträge.
+
+## Höhenlabor in 2.3
+
+Unter Status das Höhenlabor öffnen. Die relative Höhe zeigt die Änderung seit dem Nullpunkt. Bei bekannter Höhe kann man das Barometer vor Ort manuell kalibrieren. Dafür ist kein Standortzugriff nötig.
+
+Für die Satellitenmessung im Freien GNSS starten, genauen Standort erlauben und bei Bedarf erneut starten. Die WGS84-Höhe bezieht sich auf ein Ellipsoid. Die Meereshöhe (MSL) wird separat angezeigt, wenn verfügbar. Für die Kalibrierung auf MSL das Gerät 60 Sekunden ruhig auf derselben Höhe halten. Bei unzureichenden Messdaten bleibt die bisherige Referenz erhalten. Beim Verlassen der Ansicht stoppt GNSS.
+
+Der optionale Wetterabruf übermittelt nach Bestätigung die auf 0,01° gerundete Position und die IP-Adresse an [Open-Meteo](https://open-meteo.com/) (Wetterdaten unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Der modellierte Meeresspiegeldruck kann als Referenz übernommen werden. Wetterwechsel können die Höhenanzeige verschieben. Die Schätzung ersetzt keine amtliche NHN-Vermessung. Kurven vor Sitzungsende exportieren.
