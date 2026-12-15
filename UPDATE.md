@@ -1,5 +1,5 @@
 # Hassi Diagnose für Android
-Version 2.4 · Build 16 · Android ab API 26
+Version 2.5 · Build 17 · Android ab API 26
 
 [Downloads](https://github.com/stefanhasselm74314-byte/Hassi-Diagnose/releases/latest)
 
@@ -42,3 +42,8 @@ Unter Status → Höhenlabor nach unten scrollen. Das Diagramm zeigt die letzten
 Für den Stillstandstest das Gerät ruhig ablegen und 30 Sekunden messen. Der Drucktrend wird linear geschätzt. Die Streuung nach Abzug dieses Trends ist keine absolute Höhengenauigkeit. Der Kalman-Filter nutzt lineare Beschleunigung zur Wahl der Prozessvarianz. Die Schwelle von 0,35 m/s² und die Filterparameter sind Modellannahmen. Gleichmäßige Fahrt und wetterbedingte Druckänderungen lassen sich damit nicht sicher unterscheiden. Neigung relativ zur Displaylage (0° flach nach oben) und Akkutemperatur sind Kontrollgrößen. Eine Temperaturkorrektur benötigt gerätespezifische Vergleichsdaten. Die fünf optionalen lokalen Referenzen vor Ort auf Aktualität prüfen.
 
 Seit 2.3.2 werden eigene Android-Abstürze und unbehandelte Java-Ausnahmen lokal erfasst. Der GNSS-Anzeigefehler aus 2.3 ist behoben. Die App merkt sich die letzte Auswahl.
+
+## 2.5 · Eigene Fehler
+Unter Fehler → Absturzverlauf & Erklärungen stehen die lokalen Berichte nach Stunden und Quelle gruppiert. Jeder Balken bezieht sich auf den höchsten Stundenwert seiner Quelle. Java und Android können denselben Vorfall melden. Gleichlautende Berichte innerhalb einer Sekunde können zusammenfallen. Der Verlauf basiert auf den Überschriften im begrenzten Textprotokoll, ist unvollständig und kann auch eingefügten Text erfassen. Android ab 11 liefert beim Start bis zu 32 Prozessenden zur Auswahl. Bei eigenen unbehandelten Java-Fehlern werden nach Möglichkeit bis zu acht vorherige Hauptaktionen samt Uhrzeit lokal gesichert und beim nächsten Start übernommen. Keine rückwirkende Rekonstruktion oder Ursachengarantie. Protokoll vor Weitergabe überprüfen.
+
+Ab 2.5 merkt sich die App bei erfolgreicher Prüfung den höchsten bestätigten Build ab der installierten Version und dessen SHA-256. Ältere Angebote oder geänderte Prüfsummen für denselben gespeicherten Build werden abgewiesen. Der Vergleich mit der installierten Einzel-APK erfolgt bei gleicher Buildnummer. Die Prüfung bleibt freiwillig.
