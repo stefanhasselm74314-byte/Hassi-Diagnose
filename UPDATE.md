@@ -1,5 +1,5 @@
 # Hassi Diagnose für Android
-Version 2.3 · Build 13 · Android ab API 26
+Version 2.4 · Build 16 · Android ab API 26
 
 [Downloads](https://github.com/stefanhasselm74314-byte/Hassi-Diagnose/releases/latest)
 
@@ -34,3 +34,11 @@ Unter Status das Höhenlabor öffnen. Die relative Höhe zeigt die Änderung sei
 Für die Satellitenmessung im Freien GNSS starten, genauen Standort erlauben und bei Bedarf erneut starten. Die WGS84-Höhe bezieht sich auf ein Ellipsoid. Die Meereshöhe (MSL) wird separat angezeigt, wenn verfügbar. Für die Kalibrierung auf MSL das Gerät 60 Sekunden ruhig auf derselben Höhe halten. Bei unzureichenden Messdaten bleibt die bisherige Referenz erhalten. Beim Verlassen der Ansicht stoppt GNSS.
 
 Der optionale Wetterabruf übermittelt nach Bestätigung die auf 0,01° gerundete Position und die IP-Adresse an [Open-Meteo](https://open-meteo.com/) (Wetterdaten unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Der modellierte Meeresspiegeldruck kann als Referenz übernommen werden. Wetterwechsel können die Höhenanzeige verschieben. Die Schätzung ersetzt keine amtliche NHN-Vermessung. Kurven vor Sitzungsende exportieren.
+
+## Präzisionslabor in 2.4
+
+Unter Status → Höhenlabor nach unten scrollen. Das Diagramm zeigt die letzten 180 Stichproben. Mit „Diagramm wechseln“ zwischen relativer Höhe, Druck, Meereshöhe mit GNSS und Druckdifferenz wechseln. „Alle Messspalten“ exportiert die Messreihe mit 20 Spalten. Leere Felder oder null bedeuten fehlende Daten. Das Protokoll enthält bei Kalibrierung den Referenzdruck, keine Koordinaten.
+
+Für den Stillstandstest das Gerät ruhig ablegen und 30 Sekunden messen. Der Drucktrend wird linear geschätzt. Die Streuung nach Abzug dieses Trends ist keine absolute Höhengenauigkeit. Der Kalman-Filter nutzt lineare Beschleunigung zur Wahl der Prozessvarianz. Die Schwelle von 0,35 m/s² und die Filterparameter sind Modellannahmen. Gleichmäßige Fahrt und wetterbedingte Druckänderungen lassen sich damit nicht sicher unterscheiden. Neigung relativ zur Displaylage (0° flach nach oben) und Akkutemperatur sind Kontrollgrößen. Eine Temperaturkorrektur benötigt gerätespezifische Vergleichsdaten. Die fünf optionalen lokalen Referenzen vor Ort auf Aktualität prüfen.
+
+Seit 2.3.2 werden eigene Android-Abstürze und unbehandelte Java-Ausnahmen lokal erfasst. Der GNSS-Anzeigefehler aus 2.3 ist behoben. Die App merkt sich die letzte Auswahl.
