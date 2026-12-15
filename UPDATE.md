@@ -1,5 +1,5 @@
 # Hassi Diagnose für Android
-Version 1.6.1 · Build 8 · Android ab API 26
+Version 1.6.2 · Build 9 · Android ab API 26
 
 [Downloads](https://github.com/stefanhasselm74314-byte/Hassi-Diagnose/releases/latest)
 
