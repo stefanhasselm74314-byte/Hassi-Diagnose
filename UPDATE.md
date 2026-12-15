@@ -1,5 +1,5 @@
 # Hassi Diagnose für Android
-Version 2.1 · Build 11 · Android ab API 26
+Version 2.2 · Build 12 · Android ab API 26
 
 [Downloads](https://github.com/stefanhasselm74314-byte/Hassi-Diagnose/releases/latest)
 
@@ -7,11 +7,22 @@ In Hassi Diagnose ab 1.6 unter Updates die Suche starten. Die freiwillige Tagesp
 
 Der Workflow prüft die signierte Versionsdatei und die SHA-256-Summe. Er veröffentlicht bei einem neuen Tag beide Dateien und vergleicht die öffentlichen Downloads byteweise. Für weitere Releases beide Base64-Dateien zusammen aktualisieren. Nur höhere, lokal mit demselben Schlüssel signierte Builds freigeben. Keine Schlüssel oder Geräteberichte hochladen.
 
-## Erste Schritte in 2.1
+## Erste Schritte in 2.2
 Unter Status die Live-Messung öffnen. Die Kurve zeigt bis zu 180 Werte auf einer Zeitachse ab dem ältesten sichtbaren Wert. Der Zeitabstand ist je nach Sensor unterschiedlich. Zum Ablesen über die Kurve streichen. Beim Verlassen pausiert die Erfassung. Für eine dauerhafte Kopie die Reihe ins Protokoll übernehmen und exportieren. Die Anzeige ist für Diagnosezwecke gedacht und nicht kalibriert.
 
 Unter USB & Gerät lassen sich Sensorliste, USB-Hostgeräte, Netzwerkstatus und Selbsttest abrufen. Eine leere Geräteliste beweist keinen Kabelfehler. Die Netzwerkprüfung nutzt lokal den Android-Netzwerkstatus (ACCESS_NETWORK_STATE). Bei Fehlerberichten werden ausgewählte native Signale und Zeitstempel im passenden Format erkannt. Ohne passenden Bericht bleibt die Ursache offen.
 
 Unter Fehler den geführten Starttest wählen. Zur Diagnose zurückkehren und eine Beobachtung auswählen. Die beiden Gerätemessungen sind Momentaufnahmen. Für eine Absturzursache kann ein separater Systembericht erforderlich sein.
 
-Live → CSV für Excel speichert den aktuellen Ausschnitt mit UTF-8-BOM, Semikolon und Dezimalkomma. Zeitabstände beruhen auf der monotonen Geräteuhr beim Empfang der Werte. Pausen trennen Messabschnitte. Bei dreiachsigen Sensoren enthält der Export den dargestellten Betrag.
+Live → CSV für Excel speichert den aktuellen Ausschnitt mit UTF-8-BOM, Semikolon und Dezimalkomma. Zeitabstände beruhen auf der monotonen Geräteuhr. Pausen trennen Messabschnitte. Bei Vektorsensoren enthält der Export die ausgewählte Komponente oder den Betrag.
+
+## Messlabor
+Unter Sensoren Messgröße und gegebenenfalls Achse auswählen. Die Auswahl startet eine neue Reihe. Der Zeitzoom zeigt den jüngsten Teil, die Statistik umfasst den letzten zusammenhängenden Abschnitt im Speicher. Export als CSV oder JSON enthält bis zu 180 Messwerte. Für Sensoren gelten die Zeitstempel der Android-Ereignisse auf Millisekunden gerundet, für Systemwerte die Empfangszeit. Die relative Höhe nimmt den ersten Druck als Bezug und eine Standardatmosphäre an.
+
+Der Standardfehler s/√n setzt unabhängige Werte voraus. Bei zeitlich korrelierten Daten kann er die Unsicherheit deutlich unterschätzen. Die FFT nutzt die letzten 32, 64 oder 128 Punkte mit Mittelwertabzug und Hann-Fenster. Bei mehr als 25 % Abweichung eines Intervalls vom Mittelwert entfällt sie. Die stärkste Frequenz ist ein Hinweis. Abtastung und Aliasing können sie verfälschen.
+
+## Akustik
+Nach Freigabe nochmals Mikrofon starten. Mono, 16 kHz, 2048 Werte pro Fenster. Kein Audioexport oder Upload. Beim Wechsel in einen anderen Bereich oder in den Hintergrund stoppt die Messung. Die Tonhöhe wird per Autokorrelation geschätzt. Eine Saite einzeln anschlagen. Für den Doppler-Versuch erst den Ruheton erfassen und dann die Quelle bewegen. Frequenzänderungen sind kein eindeutiger Geschwindigkeitsnachweis.
+
+## Bibliotheken
+Unter Fehler die sichtbaren Paketdateien lesen. Die lokale Referenz enthält Namen und ABI. Der nächste vollständige Scan zählt neu hinzugekommene und entfernte Einträge. Binäre Änderungen unter demselben Namen bleiben unerkannt. Das Löschen der Referenz entfernt keine Protokolleinträge.
