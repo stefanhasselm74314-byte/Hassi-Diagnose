@@ -1,5 +1,5 @@
 # Hassi Diagnose für Android
-Version 2.5 · Build 17 · Android ab API 26
+Version 3.0 · Build 18 · Android ab API 26
 
 [Downloads](https://github.com/stefanhasselm74314-byte/Hassi-Diagnose/releases/latest)
 
@@ -47,3 +47,12 @@ Seit 2.3.2 werden eigene Android-Abstürze und unbehandelte Java-Ausnahmen lokal
 Unter Fehler → Absturzverlauf & Erklärungen stehen die lokalen Berichte nach Stunden und Quelle gruppiert. Jeder Balken bezieht sich auf den höchsten Stundenwert seiner Quelle. Java und Android können denselben Vorfall melden. Gleichlautende Berichte innerhalb einer Sekunde können zusammenfallen. Der Verlauf basiert auf den Überschriften im begrenzten Textprotokoll, ist unvollständig und kann auch eingefügten Text erfassen. Android ab 11 liefert beim Start bis zu 32 Prozessenden zur Auswahl. Bei eigenen unbehandelten Java-Fehlern werden nach Möglichkeit bis zu acht vorherige Hauptaktionen samt Uhrzeit lokal gesichert und beim nächsten Start übernommen. Keine rückwirkende Rekonstruktion oder Ursachengarantie. Protokoll vor Weitergabe überprüfen.
 
 Ab 2.5 merkt sich die App bei erfolgreicher Prüfung den höchsten bestätigten Build ab der installierten Version und dessen SHA-256. Ältere Angebote oder geänderte Prüfsummen für denselben gespeicherten Build werden abgewiesen. Der Vergleich mit der installierten Einzel-APK erfolgt bei gleicher Buildnummer. Die Prüfung bleibt freiwillig.
+
+## 3.0 · Sensorlabor
+Unter Status → Sensorlabor die Messung starten. Zuerst 10 Sekunden ruhig liegen lassen, anschließend etwa 50 cm anheben, kurz halten und wieder ablegen. Danach stoppen und „Drucksprünge untersuchen“ öffnen. Eine typische halbe Meterstufe liegt unter der Suchschwelle. Die Suche ist für auffällige Spitzen gedacht. Kleine Unterschiede direkt mit A und B vergleichen.
+
+Die Sensorabfrage fordert etwa 20 Hz an, die tatsächlichen Raten variieren. Die App akzeptiert je Kanal maximal 6000 gültige, zeitlich aufsteigende Ereignisse und stoppt nach 60 Sekunden oder beim Verlassen. Bei einer Bildschirmdrehung endet die Aufnahme. Daten vor dem Schließen sichern. Android-Sensorwerte können bereits vom Gerät verarbeitet sein. Im Export stehen die Ereignisse nach Messzeit sortiert, ohne Interpolation. elapsed_ns ist der Abstand zum gemeinsamen Start in Nanosekunden. start_unix_ms ist die Systemzeit beim Start. Bei Vektoren enthält value den Betrag und x, y, z die Achsen in Gerätekoordinaten. accuracy ist der Android-Status oder −1 für die Akkuabfrage. Der Magnetkurs wird aus Magnetfeld und Schwerkraft bzw. Beschleunigung berechnet. Der Akkukanal ist eine Zustandsabfrage etwa alle zwei Sekunden, keine Messung der Lufttemperatur.
+
+Die Suchregel vergleicht Paare im Zeitfenster bis 0,25 s. Ab 0,12 hPa werden Treffer mit höchstens 0,6 s Abstand gruppiert. Die Liste zeigt das stärkste Paar pro Gruppe und Maxima der linearen Beschleunigung und Drehrate um den zweiten Punkt (±0,35 s). Fehlende Werte erscheinen als Strich. Treffer markieren beide Punkte in der Kurve. Keine Ursachenzuordnung. Die Sensoransicht entfernt keine Spitzen. Die gefilterte Höhenmessung bleibt unter Höhe verfügbar.
+
+Akustik und Optik werden separat gestartet. Die FFT hat bei 16 kHz Abtastrate eine obere Darstellungsgrenze von 8 kHz. Optik benötigt optionalen Kamerazugriff. Das RGB-Profil bildet Bildspalten ab. Ein Spektrum setzt einen externen optischen Aufbau voraus. Die Zweipunkt-Kalibrierung ist eine lineare Näherung für denselben Bildausschnitt und wird beim Stoppen verworfen.
